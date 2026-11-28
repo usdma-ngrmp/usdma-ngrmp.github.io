@@ -20,7 +20,9 @@
     "sub_basin_ndma": "Alaknanda",
     "seismic_category": "3",
     "toposheet_50k": "53N13",
-    "cwc_rank": null
+    "cwc_category": null,
+    "cwc_lake_id": null,
+    "cwc_flow_path_km": null
    },
    "geometry": {
     "type": "Point",
@@ -49,7 +51,9 @@
     "sub_basin_ndma": "Alaknanda",
     "seismic_category": "3",
     "toposheet_50k": "62B11",
-    "cwc_rank": null
+    "cwc_category": null,
+    "cwc_lake_id": null,
+    "cwc_flow_path_km": null
    },
    "geometry": {
     "type": "Point",
@@ -78,7 +82,9 @@
     "sub_basin_ndma": "Alaknanda",
     "seismic_category": "3",
     "toposheet_50k": "62B07",
-    "cwc_rank": null
+    "cwc_category": null,
+    "cwc_lake_id": null,
+    "cwc_flow_path_km": null
    },
    "geometry": {
     "type": "Point",
@@ -107,7 +113,9 @@
     "sub_basin_ndma": "Alaknanda",
     "seismic_category": "",
     "toposheet_50k": "62B11",
-    "cwc_rank": null
+    "cwc_category": null,
+    "cwc_lake_id": null,
+    "cwc_flow_path_km": null
    },
    "geometry": {
     "type": "Point",
@@ -136,7 +144,9 @@
     "sub_basin_ndma": "Alaknanda",
     "seismic_category": "",
     "toposheet_50k": "62B11",
-    "cwc_rank": null
+    "cwc_category": null,
+    "cwc_lake_id": null,
+    "cwc_flow_path_km": null
    },
    "geometry": {
     "type": "Point",
@@ -165,7 +175,9 @@
     "sub_basin_ndma": "Alaknanda",
     "seismic_category": "",
     "toposheet_50k": "53N05",
-    "cwc_rank": null
+    "cwc_category": null,
+    "cwc_lake_id": null,
+    "cwc_flow_path_km": null
    },
    "geometry": {
     "type": "Point",
@@ -194,7 +206,9 @@
     "sub_basin_ndma": "Alaknanda",
     "seismic_category": "2",
     "toposheet_50k": "53J14",
-    "cwc_rank": null
+    "cwc_category": null,
+    "cwc_lake_id": null,
+    "cwc_flow_path_km": null
    },
    "geometry": {
     "type": "Point",
@@ -223,7 +237,9 @@
     "sub_basin_ndma": "Alaknanda",
     "seismic_category": "4",
     "toposheet_50k": "62B02",
-    "cwc_rank": null
+    "cwc_category": null,
+    "cwc_lake_id": null,
+    "cwc_flow_path_km": null
    },
    "geometry": {
     "type": "Point",
@@ -252,7 +268,9 @@
     "sub_basin_ndma": "Alaknanda",
     "seismic_category": "",
     "toposheet_50k": "62B11",
-    "cwc_rank": null
+    "cwc_category": null,
+    "cwc_lake_id": null,
+    "cwc_flow_path_km": null
    },
    "geometry": {
     "type": "Point",
@@ -281,7 +299,9 @@
     "sub_basin_ndma": "Alaknanda",
     "seismic_category": "4",
     "toposheet_50k": "53N05",
-    "cwc_rank": null
+    "cwc_category": "Very High Risk",
+    "cwc_lake_id": "02_53N_05",
+    "cwc_flow_path_km": 55.0
    },
    "geometry": {
     "type": "Point",
@@ -310,7 +330,9 @@
     "sub_basin_ndma": "Alaknanda",
     "seismic_category": "4",
     "toposheet_50k": "53N05",
-    "cwc_rank": null
+    "cwc_category": null,
+    "cwc_lake_id": null,
+    "cwc_flow_path_km": null
    },
    "geometry": {
     "type": "Point",
@@ -339,7 +361,9 @@
     "sub_basin_ndma": "Alaknanda",
     "seismic_category": "3",
     "toposheet_50k": "53J13",
-    "cwc_rank": null
+    "cwc_category": null,
+    "cwc_lake_id": null,
+    "cwc_flow_path_km": null
    },
    "geometry": {
     "type": "Point",
@@ -368,7 +392,9 @@
     "sub_basin_ndma": "Alaknanda",
     "seismic_category": "4",
     "toposheet_50k": "53N16",
-    "cwc_rank": null
+    "cwc_category": null,
+    "cwc_lake_id": null,
+    "cwc_flow_path_km": null
    },
    "geometry": {
     "type": "Point",

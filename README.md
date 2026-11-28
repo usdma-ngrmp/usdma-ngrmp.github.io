@@ -26,19 +26,23 @@ data/nrsc_others.js         NRSC inventory: other states, lake centroids (loaded
 data/cwc_ranking.csv        CWC ranking — fill this in
 ```
 
-## Adding the CWC ranking
-Edit `data/cwc_ranking.csv`:
+## CWC category
+`data/cwc_ranking.csv` holds the CWC data from the **CWC report "First Order Assessment of Glacial Lakes"** (Morphology & Climate Change Directorate), taken from Table 1 (Degree of Hazard) and the Conclusion table. It covers 8 lakes, each linked to an NDMA lake:
 
-| column | meaning |
-|---|---|
-| ndma_id | NDMA lake ID (e.g. NDMA423). This is the preferred match key |
-| cwc_id | CWC lake ID |
-| cwc_rank | CWC rank (number) |
-| cwc_priority | CWC priority/category, if any |
-| lat, lon | used when ndma_id is blank: the lake is matched to the nearest NDMA lake within 1 km. With no match, it appears as a separate "CWC listed" lake |
-| remarks | free text |
+| CWC lake ID | NDMA ID | State | CWC category | Flow path |
+|---|---|---|---|---|
+| 02_53N_05 | NDMA083 | Uttarakhand (Chamoli) | Very High Risk | 55 km. The report rates it the most critical of the 8 |
+| 01_52H_02 | NDMA001 (Gepang Gath) | Himachal | Very High Risk | |
+| 01_53I_02 | NDMA082 | Himachal | Very High Risk | |
+| 01_52H_01 | NDMA076 | Himachal | Very High Risk | |
+| 01_52D_15 | NDMA078 | Himachal | Very High Risk | |
+| 01_43N_08 | NDMA068 | J&K | High Risk | |
+| 01_43N_03 | NDMA072 | J&K | Medium Risk | |
+| 01_52B_010 | NDMA063 | Ladakh | Medium Risk | |
 
-Commit the file and the portal picks it up automatically. To try a file without committing it, use the **Load CWC CSV** button.
+Columns: `ndma_id, cwc_lake_id, sdc_id, cwc_category, nrsc_rank, flow_path_km, area_2022_ha, lat, lon, district, remarks`. Add rows to this file as new CWC assessments come in; the portal links each row by `ndma_id`, or by lat/lon within 1 km.
+
+Note: CWC rates NDMA083 "Very High Risk", but NDMA lists the same lake as Category C.
 
 ## Publish on GitHub Pages
 1. Create a repo and push these files to the `main` branch.

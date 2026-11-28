@@ -110,11 +110,11 @@ footer{padding:20px max(3vw,14px);font-size:12.5px;color:var(--mute);border-top:
     <label class="sw"><span>State outlines</span><input type="checkbox" id="lyrState" checked></label>
     <label class="sw"><span>NDMA monitored lakes</span><input type="checkbox" id="lyrNdma" checked></label>
     <label class="sw"><span>NRSC glacial lake inventory</span><input type="checkbox" id="lyrNrsc"></label>
-    <label class="sw"><span>Only CWC-ranked lakes</span><input type="checkbox" id="onlyCwc"></label>
+    <label class="sw"><span>Only CWC-assessed lakes</span><input type="checkbox" id="onlyCwc"></label>
     <h3>NRSC lakes: minimum area</h3>
     <select id="minArea" aria-label="Minimum NRSC lake area"><option value="0">All sizes</option><option value="1">≥ 1 ha</option><option value="5">≥ 5 ha</option><option value="10">≥ 10 ha</option></select>
     <p class="note">Turn on the NRSC inventory to see all mapped glacial lakes; outlines appear at zoom 12+.</p>
-    <h3>CWC ranking data</h3>
+    <h3>CWC assessment data</h3>
     <p class="note" id="cwcStatus">Loading data/cwc_ranking.csv…</p>
     <label class="btn ghost" style="display:inline-block">Load CWC CSV<input type="file" id="cwcFile" accept=".csv" hidden></label>
   </aside>
@@ -140,7 +140,7 @@ footer{padding:20px max(3vw,14px);font-size:12.5px;color:var(--mute);border-top:
 </section>
 
 <footer>
-  Lake data: NDMA GLOF Portal (mitigation.ndma.gov.in/glof), retrieved 28 Nov 2026. Glacial lake inventory: NRSC (ISRO) glacial lake inventory, 7,536 lakes. CWC ranking: Central Water Commission (loaded from data/cwc_ranking.csv).
+  Lake data: NDMA GLOF Portal (mitigation.ndma.gov.in/glof), retrieved 28 Nov 2026. Glacial lake inventory: NRSC (ISRO) glacial lake inventory, 7,536 lakes. CWC category: CWC Morphology &amp; Climate Change Directorate, “Report on First Order Assessment of Glacial Lakes”, Table 1 (degree of hazard), in data/cwc_ranking.csv.
   Boundaries are from open datasets and are indicative only; they are not Survey of India authenticated boundaries. Basemaps © Esri, OpenStreetMap contributors, OpenTopoMap.
 </footer>
 
@@ -152,12 +152,15 @@ footer{padding:20px max(3vw,14px);font-size:12.5px;color:var(--mute);border-top:
 {
 const HOME='Uttarakhand';
 const RISKS=['A','B','C','UC'];
+const CWC_ORD={'very high risk':1,'high risk':2,'medium risk':3,'low risk':4};
+const cwcCat=l=>l.cwc&&(l.cwc.cwc_category||l.cwc.cwc_priority)||null;
+const cwcColor=c=>({1:'#7a0d1f',2:'#d7263d',3:'#f2a900',4:'#2e9e5b'})[CWC_ORD[String(c).toLowerCase()]]||'#6c4cd8';
 const RISK_LABEL={A:'A (High)',B:'B (Medium)',C:'C (Low)',UC:'Unclassified'};
 const css=k=>getComputedStyle(document.documentElement).getPropertyValue('--'+k).trim();
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const lakes=(window.LAKES||[]).map(l=>({...l,cwc:null}));
 const states=[HOME,...[...new Set(lakes.map(l=>l.state))].filter(s=>s!==HOME).sort()];
-const S={states:new Set([HOME]),risks:new Set(RISKS),dist:'',type:'',q:'',onlyCwc:false,sort:'cwc_rank',dir:1};
+const S={states:new Set([HOME]),risks:new Set(RISKS),dist:'',type:'',q:'',onlyCwc:false,sort:'cwc_cat',dir:1};
 let cwcExtra=[];
 
 /* ---------- map ---------- */
@@ -177,7 +180,7 @@ map.on('zoomend',lblZoom);
 L.control.layers(base,{'District boundaries':distLayer,'State outlines':stateLayer},{collapsed:true}).addTo(map);
 L.control.scale({imperial:false}).addTo(map);
 const legend=L.control({position:'bottomright'});
-legend.onAdd=()=>{const d=L.DomUtil.create('div','legend');d.innerHTML='<b>NDMA risk</b><br>'+RISKS.map(r=>`<i style="background:${css(r)}"></i>${RISK_LABEL[r]}`).join('<br>')+`<br><i style="background:transparent;border:2px solid ${css('cwc')}"></i>CWC ranked<br><i style="background:#56c8f5;border:1px solid #0b4f6c"></i>NRSC inventory lake`;return d};
+legend.onAdd=()=>{const d=L.DomUtil.create('div','legend');d.innerHTML='<b>NDMA risk</b><br>'+RISKS.map(r=>`<i style="background:${css(r)}"></i>${RISK_LABEL[r]}`).join('<br>')+`<br><i style="background:transparent;border:2px solid ${css('cwc')}"></i>CWC assessed (ring)<br><i style="background:#56c8f5;border:1px solid #0b4f6c"></i>NRSC inventory lake`;return d};
 legend.addTo(map);
 map.on('overlayadd overlayremove',e=>{if(e.layer===distLayer)lyrDist.checked=map.hasLayer(distLayer);if(e.layer===stateLayer)lyrState.checked=map.hasLayer(stateLayer)});
 
@@ -217,7 +220,7 @@ function popup(l){
   const gm=`https://www.google.com/maps/search/?api=1&query=${l.lat},${l.lon}`;
   return `<h4>${esc(l.name||l.id)}</h4><table>`+
    row('NDMA ID',l.id)+row('NDMA risk',RISK_LABEL[l.risk]||l.risk)+
-   (l.cwc?row('CWC rank',l.cwc.cwc_rank)+row('CWC priority',l.cwc.cwc_priority)+row('CWC ID',l.cwc.cwc_id)+row('CWC remarks',l.cwc.remarks):'')+
+   (l.cwc?row('CWC category',cwcCat(l))+row('CWC lake ID',l.cwc.cwc_lake_id||l.cwc.cwc_id)+row('SDC ID',l.cwc.sdc_id)+row('NRSC rank (CWC report)',l.cwc.nrsc_rank)+row('Flow path (km)',l.cwc.flow_path_km)+row('Water spread 2022 (ha)',l.cwc.area_2022_ha)+row('CWC rank',l.cwc.cwc_rank)+row('CWC remarks',l.cwc.remarks):'')+
    row('Lake type',l.type)+row('State',l.state)+row('District (NDMA)',l.district)+
    (l.district_gis?row('District ('+(l.district_src||'GIS')+')',l.district_gis+(mism?' ⚠':'')):'')+
    (l.nrsc?row('Area (NRSC)',l.nrsc.area+' ha')+row('Elevation (NRSC)',l.nrsc.elev+' m')+row('NRSC type',l.nrsc.type)+row('NRSC object ID',l.nrsc.oid):'')+
@@ -276,7 +279,7 @@ function render(fit){
   });
   F.forEach(l=>{
     const home=l.state===HOME;
-    const m=L.circleMarker([l.lat,l.lon],{radius:home?9:7,color:l.cwc?css('cwc'):'#fff',weight:l.cwc?3:1.5,fillColor:css(l.risk)||'#999',fillOpacity:home?.95:.8});
+    const m=L.circleMarker([l.lat,l.lon],{radius:home?9:7,color:l.cwc?cwcColor(cwcCat(l)):'#fff',weight:l.cwc?4:1.5,fillColor:css(l.risk)||'#999',fillOpacity:home?.95:.8});
     m.bindPopup(popup(l));m.bindTooltip(l.name||l.id);m.addTo(lakeLayer);markers.set(l.id,m);
   });
   polyZoom();
@@ -291,7 +294,7 @@ function kpis(F,N){
   document.getElementById('kpis').innerHTML=
    `<div class="kpi"><b>${F.length}</b><span>NDMA monitored lakes · ${esc(sc)}</span></div>`+
    RISKS.map(r=>`<div class="kpi ${r}"><b>${c(r)}</b><span>Category ${RISK_LABEL[r]}</span></div>`).join('')+
-   `<div class="kpi"><b class="cwc">${F.filter(l=>l.cwc).length}</b><span>CWC-ranked</span></div>`+
+   `<div class="kpi"><b class="cwc">${F.filter(l=>l.cwc).length}</b><span>CWC-assessed lakes</span></div>`+
    (on?`<div class="kpi nr"><b>${pending?'…':N.length.toLocaleString('en-IN')}</b><span>NRSC inventory lakes</span></div>`+
    `<div class="kpi nr"><b>${pending?'…':Math.round(area).toLocaleString('en-IN')}</b><span>NRSC lake area (ha)</span></div>`:'');
 }
@@ -319,9 +322,9 @@ function charts(F,N){
     :bars('NDMA lakes by lake type (risk)',group(F,l=>l.type))+lakeBars(F));
 }
 const COLS=[
- ['cwc_rank','CWC rank',l=>l.cwc&&l.cwc.cwc_rank!==''?l.cwc.cwc_rank:null,1],
+ ['cwc_cat','CWC category',l=>cwcCat(l),0,l=>CWC_ORD[String(cwcCat(l)).toLowerCase()]||9],
  ['id','NDMA ID',l=>l.id],['name','Lake name',l=>l.name||(l.nrsc&&l.nrsc.name)],['risk','NDMA risk',l=>l.risk],
- ['cwc_priority','CWC priority',l=>l.cwc&&l.cwc.cwc_priority],
+ ['cwc_flow','CWC flow path (km)',l=>l.cwc&&l.cwc.flow_path_km||null,1],
  ['area','Area (ha)',l=>l.nrsc?l.nrsc.area:null,1],['elev','Elevation (m)',l=>l.nrsc?l.nrsc.elev:null,1],
  ['state','State',l=>l.state],['district','District (NDMA)',l=>l.district],['district_gis','District (NRSC)',l=>l.district_gis],
  ['type','Lake type (NDMA)',l=>l.type],['nrsc_type','Lake type (NRSC)',l=>l.nrsc&&shortType(l.nrsc.type)],['river','River',l=>l.river],['sub_basin','Sub-basin',l=>l.sub_basin],
@@ -332,7 +335,7 @@ const NCOLS=[
  ['state','State',n=>n.state],['district','District',n=>n.district],['sub_basin','Sub-basin',n=>n.sub_basin],['lat','Latitude',n=>(+n.lat).toFixed(4),1],['lon','Longitude',n=>(+n.lon).toFixed(4),1]];
 function sortBy(F,cols,key,dir,tie){
   const c=cols.find(c=>c[0]===key)||cols[0];
-  return [...F].sort((a,b)=>{let x=c[2](a),y=c[2](b);const nx=x==null||x==='',ny=y==null||y==='';
+  return [...F].sort((a,b)=>{let x=c[2](a),y=c[2](b);if(c[4]&&x!=null&&y!=null){x=c[4](a);y=c[4](b);if(x!==y)return (x-y)*dir;return tie(a,b)}const nx=x==null||x==='',ny=y==null||y==='';
     if(nx&&ny)return tie(a,b);if(nx)return 1;if(ny)return -1;
     if(c[3]){x=+x;y=+y}else{x=String(x);y=String(y)}return (x>y?1:x<y?-1:0)*dir});
 }
@@ -347,7 +350,7 @@ function table(F){
     return `<tr data-id="${esc(l.id)}">`+COLS.map(c=>{
       let v=c[2](l);
       if(c[0]==='risk')return `<td><span class="rk" style="background:${css(l.risk)}">${esc(v)}</span></td>`;
-      if(c[0]==='cwc_rank')return `<td class="num cwc">${v==null?'<span class="note">—</span>':esc(v)}</td>`;
+      if(c[0]==='cwc_cat')return `<td>${v==null?'<span class="note">—</span>':`<span class="rk" style="background:${cwcColor(v)}">${esc(v)}</span>`}</td>`;
       if(c[0]==='district_gis')return `<td${mism?' class="flag"':''}>${esc(v||'')}${mism?' ⚠':''}</td>`;
       if(c[0]==='river'&&v==='Unknown')v='';
       return `<td${c[3]?' class="num"':''}>${esc(v??'')}</td>`}).join('')+'</tr>'}).join('')||`<tr><td colspan="${COLS.length}" class="note">No lakes match the current filters.</td></tr>`;
@@ -398,7 +401,7 @@ function applyCWC(text,src){
   lakes.forEach(l=>l.cwc=null);cwcExtra=[];
   const rows=parseCSV(text);let byId=0,byXY=0,extra=0;
   rows.forEach(r=>{
-    if(!r.cwc_rank&&!r.cwc_id&&!r.cwc_priority)return;
+    if(!r.cwc_rank&&!r.cwc_id&&!r.cwc_priority&&!r.cwc_category&&!r.cwc_lake_id)return;
     let l=r.ndma_id&&lakes.find(x=>x.id.toLowerCase()===r.ndma_id.toLowerCase());
     if(l)byId++;
     else if(r.lat&&r.lon){const la=+r.lat,lo=+r.lon;let best=null,bd=1;lakes.forEach(x=>{const d=dkm(la,lo,x.lat,x.lon);if(d<bd){bd=d;best=x}});
@@ -406,7 +409,7 @@ function applyCWC(text,src){
     if(l)l.cwc=r;
   });
   document.getElementById('cwcStatus').textContent=`${src}: ${byId+byXY+extra} CWC records (${byId} by NDMA ID, ${byXY} by location within 1 km, ${extra} CWC-only).`;
-  S.sort='cwc_rank';S.dir=1;render();
+  S.sort='cwc_cat';S.dir=1;render();
 }
 fetch('data/cwc_ranking.csv').then(r=>r.ok?r.text():Promise.reject()).then(t=>applyCWC(t,'cwc_ranking.csv'))
  .catch(()=>{document.getElementById('cwcStatus').textContent='CWC file not loaded (open via GitHub Pages or a local server, or use the button).'});

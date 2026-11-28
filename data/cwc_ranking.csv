@@ -1,14 +1,9 @@
-ndma_id,cwc_id,cwc_rank,cwc_priority,lat,lon,remarks
-NDMA083,,,,30.976,79.459,
-NDMA084,,,,30.98,79.487,
-NDMA085,,,,30.912,78.958,
-NDMA086,,,,30.1835,79.8755,
-NDMA423,,,,30.9012,79.7534,
-NDMA424,,,,30.39,80.53,
-NDMA425,,,,30.4461,80.3878,
-NDMA426,,,,30.373,80.6033,
-NDMA427,,,,30.4082,80.5113,
-NDMA428,,,,30.9676,79.3621,
-NDMA429,,,,30.7455,78.9872,
-NDMA430,,,,30.5639,80.1769,
-NDMA431,,,,30.264,80.7129,
+ndma_id,cwc_lake_id,sdc_id,cwc_category,nrsc_rank,flow_path_km,area_2022_ha,lat,lon,district,remarks
+NDMA001,01_52H_02,1948,Very High Risk,Indus_4,,99,32.526,77.219,Lahul & Spiti,
+NDMA082,01_53I_02,2041,Very High Risk,Indus_26,,28.3,31.661,78.168,Kinnaur,
+NDMA076,01_52H_01,1805,Very High Risk,Indus_81,,2,32.762,77.195,Lahul & Spiti,
+NDMA078,01_52D_15,1936,Very High Risk,Indus_321,,3,32.256,76.777,Kangra,
+NDMA068,01_43N_08,976,High Risk,Indus_15,,15.5,34.185,75.372,Anantnag,
+NDMA072,01_43N_03,1037,Medium Risk,Indus_27,,37,34.422,75.058,Bandipore,
+NDMA083,02_53N_05,2108,Very High Risk,Ganga_347,55,19.5,30.976,79.459,Chamoli,Most critical lake in CWC First Order Assessment (population likely affected by debris flow); estimated flow propagation path 55 km
+NDMA063,01_52B_010,932,Medium Risk,Indus_75,,16,34.051,76.717,Leh,
