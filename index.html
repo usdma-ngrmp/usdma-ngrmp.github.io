@@ -412,7 +412,7 @@ function applyCWC(text,src){
   document.getElementById('cwcStatus').textContent=`CWC First Order Assessment (${src}): ${byId+byXY+extra} lakes (${byId} by NDMA ID, ${byXY} by location within 1 km, ${extra} CWC-only).`;
   S.sort='cwc_cat';S.dir=1;render();
 }
-fetch('data/cwc_ranking.csv').then(r=>r.ok?r.text():Promise.reject()).then(t=>applyCWC(t,'cwc_ranking.csv'))
+fetch('data/cwc_ranking.csv?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():Promise.reject()).then(t=>applyCWC(t,'cwc_ranking.csv'))
  .catch(()=>{document.getElementById('cwcStatus').textContent='CWC file not loaded (open via GitHub Pages or a local server, or use the button).'});
 document.getElementById('cwcFile').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>applyCWC(t,f.name))};
 
