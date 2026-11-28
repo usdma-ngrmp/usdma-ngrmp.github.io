@@ -46,7 +46,7 @@ aside h3:first-child{margin-top:0}
 .chip i{width:10px;height:10px;border-radius:50%;display:inline-block}
 .chip[aria-pressed=false]{opacity:.4}
 select,input[type=search]{width:100%;font:inherit;font-size:16px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
-.btn{font:inherit;font-size:14px;padding:8px 12px;border-radius:8px;border:1px solid #1f7aa8;background:#1f7aa8;color:#fff;cursor:pointer}
+.btn{text-decoration:none;display:inline-flex;align-items:center;font:inherit;font-size:14px;padding:8px 12px;border-radius:8px;border:1px solid #1f7aa8;background:#1f7aa8;color:#fff;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 .note{font-size:12.5px;color:var(--mute)}
 .band{padding:18px max(3vw,14px)}
@@ -109,11 +109,11 @@ footer{padding:20px max(3vw,14px);font-size:12.5px;color:var(--mute);border-top:
     <label class="sw"><span>District boundaries</span><input type="checkbox" id="lyrDist" checked></label>
     <label class="sw"><span>State outlines</span><input type="checkbox" id="lyrState" checked></label>
     <label class="sw"><span>NDMA monitored lakes</span><input type="checkbox" id="lyrNdma" checked></label>
-    <label class="sw"><span>NRSC glacial lake inventory</span><input type="checkbox" id="lyrNrsc" checked></label>
+    <label class="sw"><span>NRSC glacial lake inventory</span><input type="checkbox" id="lyrNrsc"></label>
     <label class="sw"><span>Only CWC-ranked lakes</span><input type="checkbox" id="onlyCwc"></label>
     <h3>NRSC lakes: minimum area</h3>
     <select id="minArea" aria-label="Minimum NRSC lake area"><option value="0">All sizes</option><option value="1">≥ 1 ha</option><option value="5">≥ 5 ha</option><option value="10">≥ 10 ha</option></select>
-    <p class="note">NRSC lake outlines appear when you zoom in close (level 12+).</p>
+    <p class="note">Turn on the NRSC inventory to see all mapped glacial lakes; outlines appear at zoom 12+.</p>
     <h3>CWC ranking data</h3>
     <p class="note" id="cwcStatus">Loading data/cwc_ranking.csv…</p>
     <label class="btn ghost" style="display:inline-block">Load CWC CSV<input type="file" id="cwcFile" accept=".csv" hidden></label>
@@ -131,7 +131,7 @@ footer{padding:20px max(3vw,14px);font-size:12.5px;color:var(--mute);border-top:
       <button role="tab" id="tabNdma" aria-selected="true">NDMA monitored lakes</button>
       <button role="tab" id="tabNrsc" aria-selected="false">NRSC inventory</button>
     </div>
-    <button class="btn" id="csvBtn">Download table (CSV)</button>
+    <div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn ghost" href="data/uttarakhand_13_lakes.geojson" download>13 lakes (GeoJSON)</a><a class="btn ghost" href="data/uttarakhand_13_lakes.csv" download>13 lakes (CSV)</a><button class="btn" id="csvBtn">Download table (CSV)</button></div>
   </div>
   <div class="tablewrap" style="max-height:560px;overflow:auto">
     <table id="tbl"><thead></thead><tbody></tbody></table>
@@ -148,7 +148,6 @@ footer{padding:20px max(3vw,14px);font-size:12.5px;color:var(--mute);border-top:
 <script src="data/lakes.js"></script>
 <script src="data/uk_districts.js"></script>
 <script src="data/himalayan_states.js"></script>
-<script src="data/nrsc_uk.js"></script>
 <script>
 {
 const HOME='Uttarakhand';
@@ -230,8 +229,9 @@ function popup(l){
 
 /* ---------- NRSC inventory ---------- */
 const NR_STATE_COUNT={};
-const nrUK=(window.NRSC_UK?.features||[]).map(f=>({...f.properties,geom:f}));
-nrUK.forEach(n=>NR_STATE_COUNT[n.state]=(NR_STATE_COUNT[n.state]||0)+1);
+let nrUK=null,nrUKLoading=false;
+function loadUK(){if(nrUK||nrUKLoading)return;nrUKLoading=true;const s=document.createElement('script');s.src='data/nrsc_uk.js';
+  s.onload=()=>{nrUK=(window.NRSC_UK?.features||[]).map(f=>({...f.properties,geom:f}));render()};s.onerror=()=>{nrUKLoading=false};document.body.appendChild(s)}
 let nrOthers=null,nrLoading=false;
 function loadOthers(){
   if(nrOthers||nrLoading)return;nrLoading=true;
@@ -240,17 +240,18 @@ function loadOthers(){
   s.onerror=()=>{nrLoading=false};document.body.appendChild(s);
 }
 const nrCanvas=L.canvas({padding:.5});
-const nrPts=L.layerGroup().addTo(map),nrPoly=L.layerGroup();
+const nrPts=L.layerGroup(),nrPoly=L.layerGroup();
 const lyrNdma=document.getElementById('lyrNdma'),lyrNrsc=document.getElementById('lyrNrsc');
 lyrNdma.onchange=()=>lyrNdma.checked?lakeLayer.addTo(map):map.removeLayer(lakeLayer);
-lyrNrsc.onchange=()=>{if(lyrNrsc.checked){nrPts.addTo(map);polyZoom()}else{map.removeLayer(nrPts);map.removeLayer(nrPoly)}};
+lyrNrsc.onchange=()=>{if(lyrNrsc.checked){nrPts.addTo(map);loadUK()}else{map.removeLayer(nrPts);map.removeLayer(nrPoly);if(S.tab==='nrsc')S.tab='ndma'}render()};
 const polyZoom=()=>{if(lyrNrsc.checked&&map.getZoom()>=12)nrPoly.addTo(map);else map.removeLayer(nrPoly)};
 map.on('zoomend',polyZoom);
 document.getElementById('minArea').onchange=e=>{S.minArea=+e.target.value;render()};
 S.minArea=0;S.tab='ndma';S.nsort='area';S.ndir=-1;
 function nrFiltered(){
-  if([...S.states].some(s=>s!==HOME))loadOthers();
-  const pool=nrUK.concat(nrOthers||[]);
+  if(!lyrNrsc.checked)return [];
+  loadUK();if([...S.states].some(s=>s!==HOME))loadOthers();
+  const pool=(nrUK||[]).concat(nrOthers||[]);
   return pool.filter(n=>S.states.has(n.state)&&n.area>=S.minArea
    &&(!S.dist||n.state!==HOME||n.district===S.dist)
    &&(!S.q||[n.oid,n.name,n.type,n.district,n.sub_basin,n.river].join(' ').toLowerCase().includes(S.q)));
@@ -280,19 +281,19 @@ function render(fit){
   });
   polyZoom();
   if(fit&&F.length){const b=L.latLngBounds(F.map(l=>[l.lat,l.lon]).concat(N.length<3000?N.map(n=>[n.lat,n.lon]):[]));map.fitBounds(b.pad(.1),{maxZoom:10})}
-  kpis(F,N);charts(F,N);S.tab==='ndma'?table(F):nrTable(N);tabLabels(F.length,N.length);
+  kpis(F,N);charts(F,N);S.tab==='ndma'?table(F):nrTable(N);tabLabels(F.length,N.length);document.getElementById('tabNrsc').hidden=!lyrNrsc.checked;
 }
 function kpis(F,N){
   const c=r=>F.filter(l=>l.risk===r).length;
   const sc=S.states.size===1&&S.states.has(HOME)?'Uttarakhand':S.states.size+' states';
   const area=N.reduce((s,n)=>s+n.area,0);
-  const pending=[...S.states].some(s=>s!==HOME)&&!nrOthers;
+  const on=lyrNrsc.checked,pending=on&&(!nrUK||([...S.states].some(s=>s!==HOME)&&!nrOthers));
   document.getElementById('kpis').innerHTML=
    `<div class="kpi"><b>${F.length}</b><span>NDMA monitored lakes · ${esc(sc)}</span></div>`+
    RISKS.map(r=>`<div class="kpi ${r}"><b>${c(r)}</b><span>Category ${RISK_LABEL[r]}</span></div>`).join('')+
    `<div class="kpi"><b class="cwc">${F.filter(l=>l.cwc).length}</b><span>CWC-ranked</span></div>`+
-   `<div class="kpi nr"><b>${pending?'…':N.length.toLocaleString('en-IN')}</b><span>NRSC inventory lakes</span></div>`+
-   `<div class="kpi nr"><b>${pending?'…':Math.round(area).toLocaleString('en-IN')}</b><span>NRSC lake area (ha)</span></div>`;
+   (on?`<div class="kpi nr"><b>${pending?'…':N.length.toLocaleString('en-IN')}</b><span>NRSC inventory lakes</span></div>`+
+   `<div class="kpi nr"><b>${pending?'…':Math.round(area).toLocaleString('en-IN')}</b><span>NRSC lake area (ha)</span></div>`:'');
 }
 function bars(title,groups){
   const max=Math.max(1,...groups.map(g=>g.total));
@@ -308,12 +309,14 @@ function group(F,key){
   return Object.values(m).sort((a,b)=>b.total-a.total);
 }
 const shortType=t=>String(t).replace(/^.*?:\s*/,'');
+function lakeBars(F){const g=F.filter(l=>l.nrsc).sort((a,b)=>b.nrsc.area-a.nrsc.area).slice(0,8),max=Math.max(1,...g.map(l=>l.nrsc.area));
+  return `<div class="card"><h2>Largest NDMA lakes by area (ha, NRSC)</h2>`+(g.length?g.map(l=>`<div class="bar"><span>${esc(l.name||l.nrsc.name||l.id)}</span><div class="t" style="width:${l.nrsc.area/max*100}%"><span style="width:100%;background:${css(l.risk)}"></span></div><span class="n">${l.nrsc.area}</span></div>`).join(''):'<p class="note">No area data.</p>')+`</div>`}
 function charts(F,N){
   const multi=[...S.states].length>1;
   document.getElementById('charts').innerHTML=
    (multi?bars('NDMA lakes by state (risk)',group(F,l=>l.state)):bars('NDMA lakes by district (risk)',group(F.filter(l=>l.state===HOME),l=>l.district_gis)))+
-   (multi?nbars('NRSC inventory lakes by state',N,n=>n.state):nbars('NRSC inventory lakes by district',N,n=>n.district))+
-   nbars('NRSC inventory lakes by type',N,n=>shortType(n.type));
+   (lyrNrsc.checked?(multi?nbars('NRSC inventory lakes by state',N,n=>n.state):nbars('NRSC inventory lakes by district',N,n=>n.district))+nbars('NRSC inventory lakes by type',N,n=>shortType(n.type))
+    :bars('NDMA lakes by lake type (risk)',group(F,l=>l.type))+lakeBars(F));
 }
 const COLS=[
  ['cwc_rank','CWC rank',l=>l.cwc&&l.cwc.cwc_rank!==''?l.cwc.cwc_rank:null,1],

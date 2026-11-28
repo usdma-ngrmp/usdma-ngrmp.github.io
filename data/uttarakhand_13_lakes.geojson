@@ -1,0 +1,382 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "ndma_id": "NDMA423",
+    "lake_name": "Basudhara Tal",
+    "ndma_risk": "A",
+    "latitude": 30.9012,
+    "longitude": 79.7534,
+    "district_ndma": "Chamoli",
+    "district_nrsc": "Chamoli",
+    "area_ha": 22.04,
+    "elevation_m": 4677,
+    "lake_type_nrsc": "M(e): End-moraine Dammed Lake",
+    "lake_type_ndma": "Moraine-Dammed",
+    "river_system": "Ganga",
+    "basin": "Upper Ganga",
+    "sub_basin_ndma": "Alaknanda",
+    "seismic_category": "3",
+    "toposheet_50k": "53N13",
+    "cwc_rank": null
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     79.7534,
+     30.9012
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ndma_id": "NDMA424",
+    "lake_name": "",
+    "ndma_risk": "A",
+    "latitude": 30.39,
+    "longitude": 80.53,
+    "district_ndma": "Chamoli",
+    "district_nrsc": "Pithoragarh",
+    "area_ha": 11.21,
+    "elevation_m": 4753,
+    "lake_type_nrsc": "M(e): End-moraine Dammed Lake",
+    "lake_type_ndma": "Moraine-Dammed",
+    "river_system": "Ganga",
+    "basin": "Upper Ganga",
+    "sub_basin_ndma": "Alaknanda",
+    "seismic_category": "3",
+    "toposheet_50k": "62B11",
+    "cwc_rank": null
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.53,
+     30.39
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ndma_id": "NDMA425",
+    "lake_name": "",
+    "ndma_risk": "A",
+    "latitude": 30.4461,
+    "longitude": 80.3878,
+    "district_ndma": "Chamoli",
+    "district_nrsc": "Pithoragarh",
+    "area_ha": 10.0,
+    "elevation_m": 4306,
+    "lake_type_nrsc": "M(e): End-moraine Dammed Lake",
+    "lake_type_ndma": "Moraine-Dammed",
+    "river_system": "Ganga",
+    "basin": "Upper Ganga",
+    "sub_basin_ndma": "Alaknanda",
+    "seismic_category": "3",
+    "toposheet_50k": "62B07",
+    "cwc_rank": null
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.3878,
+     30.4461
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ndma_id": "NDMA426",
+    "lake_name": "",
+    "ndma_risk": "A",
+    "latitude": 30.373,
+    "longitude": 80.6033,
+    "district_ndma": "Chamoli",
+    "district_nrsc": "Pithoragarh",
+    "area_ha": 1.19,
+    "elevation_m": 4822,
+    "lake_type_nrsc": "M(o): Other Moraine Dammed Lake",
+    "lake_type_ndma": "Moraine-Dammed",
+    "river_system": "Ganga",
+    "basin": "Upper Ganga",
+    "sub_basin_ndma": "Alaknanda",
+    "seismic_category": "",
+    "toposheet_50k": "62B11",
+    "cwc_rank": null
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.6033,
+     30.373
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ndma_id": "NDMA427",
+    "lake_name": "",
+    "ndma_risk": "A",
+    "latitude": 30.4082,
+    "longitude": 80.5113,
+    "district_ndma": "Chamoli",
+    "district_nrsc": "Pithoragarh",
+    "area_ha": 2.18,
+    "elevation_m": 4712,
+    "lake_type_nrsc": "M(o): Other Moraine Dammed Lake",
+    "lake_type_ndma": "Moraine-Dammed",
+    "river_system": "Ganga",
+    "basin": "Upper Ganga",
+    "sub_basin_ndma": "Alaknanda",
+    "seismic_category": "",
+    "toposheet_50k": "62B11",
+    "cwc_rank": null
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.5113,
+     30.4082
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ndma_id": "NDMA428",
+    "lake_name": "",
+    "ndma_risk": "B",
+    "latitude": 30.9676,
+    "longitude": 79.3621,
+    "district_ndma": "Chamoli",
+    "district_nrsc": "Chamoli",
+    "area_ha": 3.08,
+    "elevation_m": 5477,
+    "lake_type_nrsc": "M(e): End-moraine Dammed Lake",
+    "lake_type_ndma": "Moraine-Dammed",
+    "river_system": "Ganga",
+    "basin": "Upper Ganga",
+    "sub_basin_ndma": "Alaknanda",
+    "seismic_category": "",
+    "toposheet_50k": "53N05",
+    "cwc_rank": null
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     79.3621,
+     30.9676
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ndma_id": "NDMA429",
+    "lake_name": "",
+    "ndma_risk": "B",
+    "latitude": 30.7455,
+    "longitude": 78.9872,
+    "district_ndma": "Chamoli",
+    "district_nrsc": "Tehri Garhwal",
+    "area_ha": 25.56,
+    "elevation_m": 4734,
+    "lake_type_nrsc": "M(e): End-moraine Dammed Lake",
+    "lake_type_ndma": "Moraine-Dammed",
+    "river_system": "Ganga",
+    "basin": "Upper Ganga",
+    "sub_basin_ndma": "Alaknanda",
+    "seismic_category": "2",
+    "toposheet_50k": "53J14",
+    "cwc_rank": null
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     78.9872,
+     30.7455
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ndma_id": "NDMA430",
+    "lake_name": "",
+    "ndma_risk": "B",
+    "latitude": 30.5639,
+    "longitude": 80.1769,
+    "district_ndma": "Chamoli",
+    "district_nrsc": "Pithoragarh",
+    "area_ha": 17.81,
+    "elevation_m": 4872,
+    "lake_type_nrsc": "M(e): End-moraine Dammed Lake",
+    "lake_type_ndma": "Moraine-Dammed",
+    "river_system": "Ganga",
+    "basin": "Upper Ganga",
+    "sub_basin_ndma": "Alaknanda",
+    "seismic_category": "4",
+    "toposheet_50k": "62B02",
+    "cwc_rank": null
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.1769,
+     30.5639
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ndma_id": "NDMA431",
+    "lake_name": "",
+    "ndma_risk": "B",
+    "latitude": 30.264,
+    "longitude": 80.7129,
+    "district_ndma": "Chamoli",
+    "district_nrsc": "Pithoragarh",
+    "area_ha": 2.27,
+    "elevation_m": 4525,
+    "lake_type_nrsc": "M(e): End-moraine Dammed Lake",
+    "lake_type_ndma": "Moraine-Dammed",
+    "river_system": "Ganga",
+    "basin": "Upper Ganga",
+    "sub_basin_ndma": "Alaknanda",
+    "seismic_category": "",
+    "toposheet_50k": "62B11",
+    "cwc_rank": null
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.7129,
+     30.264
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ndma_id": "NDMA083",
+    "lake_name": "",
+    "ndma_risk": "C",
+    "latitude": 30.976,
+    "longitude": 79.459,
+    "district_ndma": "Chamoli",
+    "district_nrsc": "Chamoli",
+    "area_ha": 17.02,
+    "elevation_m": 5537,
+    "lake_type_nrsc": "M(e): End-moraine Dammed Lake",
+    "lake_type_ndma": "Moraine-Dammed",
+    "river_system": "Ganga",
+    "basin": "Upper Ganga",
+    "sub_basin_ndma": "Alaknanda",
+    "seismic_category": "4",
+    "toposheet_50k": "53N05",
+    "cwc_rank": null
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     79.459,
+     30.976
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ndma_id": "NDMA084",
+    "lake_name": "",
+    "ndma_risk": "C",
+    "latitude": 30.98,
+    "longitude": 79.487,
+    "district_ndma": "Chamoli",
+    "district_nrsc": "Chamoli",
+    "area_ha": 5.6,
+    "elevation_m": 5656,
+    "lake_type_nrsc": "M(o): Other Moraine Dammed Lake",
+    "lake_type_ndma": "Moraine-Dammed",
+    "river_system": "Ganga",
+    "basin": "Upper Ganga",
+    "sub_basin_ndma": "Alaknanda",
+    "seismic_category": "4",
+    "toposheet_50k": "53N05",
+    "cwc_rank": null
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     79.487,
+     30.98
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ndma_id": "NDMA085",
+    "lake_name": "",
+    "ndma_risk": "C",
+    "latitude": 30.912,
+    "longitude": 78.958,
+    "district_ndma": "Chamoli",
+    "district_nrsc": "Uttarkashi",
+    "area_ha": 6.0,
+    "elevation_m": 4707,
+    "lake_type_nrsc": "M(l): Lateral Moraine Dammed Lake",
+    "lake_type_ndma": "Moraine-Dammed",
+    "river_system": "Ganga",
+    "basin": "Upper Ganga",
+    "sub_basin_ndma": "Alaknanda",
+    "seismic_category": "3",
+    "toposheet_50k": "53J13",
+    "cwc_rank": null
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     78.958,
+     30.912
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ndma_id": "NDMA086",
+    "lake_name": "Nag Kund",
+    "ndma_risk": "C",
+    "latitude": 30.1835,
+    "longitude": 79.8755,
+    "district_ndma": "Chamoli",
+    "district_nrsc": "Bageshwar",
+    "area_ha": 4.67,
+    "elevation_m": 4462,
+    "lake_type_nrsc": "E(c): Cirque Erosion Lake",
+    "lake_type_ndma": "Glacial Erosion",
+    "river_system": "Ganga",
+    "basin": "Upper Ganga",
+    "sub_basin_ndma": "Alaknanda",
+    "seismic_category": "4",
+    "toposheet_50k": "53N16",
+    "cwc_rank": null
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     79.8755,
+     30.1835
+    ]
+   }
+  }
+ ]
+}

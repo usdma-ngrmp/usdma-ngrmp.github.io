@@ -9,6 +9,7 @@ A state-focused GLOF portal for Uttarakhand. It shows Uttarakhand's glacial lake
 - Summary counts and charts that update with the filters
 - A sortable lake inventory table with a **CWC rank** column; click a row to zoom to the lake
 - Each lake shows both **District (NDMA)** and **District (GIS)**, which comes from its coordinates. Rows where the two differ are flagged ⚠ for verification
+- The portal opens on the 13 Uttarakhand NDMA lakes only; the NRSC inventory is off until switched on
 - **NRSC glacial lake inventory** layer (7,536 lakes; 344 in Uttarakhand): points at state scale, lake outlines at zoom 12+, its own table tab, and a minimum-area filter
 - Each NDMA lake is linked to its NRSC polygon (190 of 197 matched within 500 m), which adds area, elevation and the NRSC district
 - Table download as CSV
@@ -16,6 +17,7 @@ A state-focused GLOF portal for Uttarakhand. It shows Uttarakhand's glacial lake
 ## Folder layout
 ```
 index.html                  the portal
+data/uttarakhand_13_lakes.csv / .geojson   the 13 Uttarakhand NDMA lakes with NRSC area, elevation and district (cwc_rank column ready to fill)
 data/lakes.js               NDMA lake inventory (197 lakes, 13 in Uttarakhand)
 data/uk_districts.js        Uttarakhand district boundaries
 data/himalayan_states.js    state outlines
