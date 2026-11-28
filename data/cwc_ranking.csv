@@ -1,4 +1,4 @@
-ndma_id,cwc_lake_id,sdc_id,cwc_category,nrsc_rank,flow_path_km,area_2022_ha,lat,lon,district,remarks
+ndma_id,cwc_lake_id,sdc_id,sdc_hazard,nrsc_rank,flow_path_km,area_2022_ha,lat,lon,district,remarks
 NDMA001,01_52H_02,1948,Very High Risk,Indus_4,,99,32.526,77.219,Lahul & Spiti,
 NDMA082,01_53I_02,2041,Very High Risk,Indus_26,,28.3,31.661,78.168,Kinnaur,
 NDMA076,01_52H_01,1805,Very High Risk,Indus_81,,2,32.762,77.195,Lahul & Spiti,

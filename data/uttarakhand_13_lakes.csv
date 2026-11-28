@@ -1,14 +1,14 @@
-ndma_id,lake_name,ndma_risk,latitude,longitude,district_ndma,district_nrsc,area_ha,elevation_m,lake_type_nrsc,lake_type_ndma,river_system,basin,sub_basin_ndma,seismic_category,toposheet_50k,cwc_category,cwc_lake_id,cwc_flow_path_km
-NDMA423,Basudhara Tal,A,30.9012,79.7534,Chamoli,Chamoli,22.04,4677,M(e): End-moraine Dammed Lake,Moraine-Dammed,Ganga,Upper Ganga,Alaknanda,3,53N13,,,
-NDMA424,,A,30.39,80.53,Chamoli,Pithoragarh,11.21,4753,M(e): End-moraine Dammed Lake,Moraine-Dammed,Ganga,Upper Ganga,Alaknanda,3,62B11,,,
-NDMA425,,A,30.4461,80.3878,Chamoli,Pithoragarh,10.0,4306,M(e): End-moraine Dammed Lake,Moraine-Dammed,Ganga,Upper Ganga,Alaknanda,3,62B07,,,
-NDMA426,,A,30.373,80.6033,Chamoli,Pithoragarh,1.19,4822,M(o): Other Moraine Dammed Lake,Moraine-Dammed,Ganga,Upper Ganga,Alaknanda,,62B11,,,
-NDMA427,,A,30.4082,80.5113,Chamoli,Pithoragarh,2.18,4712,M(o): Other Moraine Dammed Lake,Moraine-Dammed,Ganga,Upper Ganga,Alaknanda,,62B11,,,
-NDMA428,,B,30.9676,79.3621,Chamoli,Chamoli,3.08,5477,M(e): End-moraine Dammed Lake,Moraine-Dammed,Ganga,Upper Ganga,Alaknanda,,53N05,,,
-NDMA429,,B,30.7455,78.9872,Chamoli,Tehri Garhwal,25.56,4734,M(e): End-moraine Dammed Lake,Moraine-Dammed,Ganga,Upper Ganga,Alaknanda,2,53J14,,,
-NDMA430,,B,30.5639,80.1769,Chamoli,Pithoragarh,17.81,4872,M(e): End-moraine Dammed Lake,Moraine-Dammed,Ganga,Upper Ganga,Alaknanda,4,62B02,,,
-NDMA431,,B,30.264,80.7129,Chamoli,Pithoragarh,2.27,4525,M(e): End-moraine Dammed Lake,Moraine-Dammed,Ganga,Upper Ganga,Alaknanda,,62B11,,,
-NDMA083,,C,30.976,79.459,Chamoli,Chamoli,17.02,5537,M(e): End-moraine Dammed Lake,Moraine-Dammed,Ganga,Upper Ganga,Alaknanda,4,53N05,Very High Risk,02_53N_05,55
-NDMA084,,C,30.98,79.487,Chamoli,Chamoli,5.6,5656,M(o): Other Moraine Dammed Lake,Moraine-Dammed,Ganga,Upper Ganga,Alaknanda,4,53N05,,,
-NDMA085,,C,30.912,78.958,Chamoli,Uttarkashi,6.0,4707,M(l): Lateral Moraine Dammed Lake,Moraine-Dammed,Ganga,Upper Ganga,Alaknanda,3,53J13,,,
-NDMA086,Nag Kund,C,30.1835,79.8755,Chamoli,Bageshwar,4.67,4462,E(c): Cirque Erosion Lake,Glacial Erosion,Ganga,Upper Ganga,Alaknanda,4,53N16,,,
+ndma_id,lake_name,ndma_category,cwc_category,cwc_uid,latitude,longitude,district,area_ha,elevation_m,lake_type,river_system,basin,sub_basin,river,toposheet_50k,seismic_category,cwc_foa_sdc_hazard,cwc_foa_flow_path_km
+NDMA423,Basudhara Tal,A,Category-III,0253N1300271,30.9012,79.7534,Chamoli,22.04,4677,M(e): End-moraine Dammed Lake,Ganga,Upper Ganga,Alaknanda,Dhauli Ganga,53N13,3,,
+NDMA424,,A,Category-III,0262B1100358,30.39,80.53,Pithoragarh,11.21,4753,M(e): End-moraine Dammed Lake,Ganga,Sarda,Sarda,,62B11,3,,
+NDMA425,,A,Category-III,0262B0700349,30.4461,80.3878,Pithoragarh,10.0,4306,M(e): End-moraine Dammed Lake,Ganga,Sarda,Sarda,,62B07,3,,
+NDMA426,,A,,,30.373,80.6033,Pithoragarh,1.19,4822,M(o): Other Moraine Dammed Lake,Ganga,Sarda,Sarda,,62B11,,,
+NDMA427,,A,,,30.4082,80.5113,Pithoragarh,2.18,4712,M(o): Other Moraine Dammed Lake,Ganga,Sarda,Sarda,,62B11,,,
+NDMA428,,B,,,30.9676,79.3621,Chamoli,3.08,5477,M(e): End-moraine Dammed Lake,Ganga,Upper Ganga,Alaknanda,,53N05,,,
+NDMA429,,B,Category-II,0253J1400068,30.7455,78.9872,Tehri Garhwal,25.56,4734,M(e): End-moraine Dammed Lake,Ganga,Upper Ganga,Bhagirathi,,53J14,2,,
+NDMA430,,B,Category-IV,0262B0200331,30.5639,80.1769,Pithoragarh,17.81,4872,M(e): End-moraine Dammed Lake,Ganga,Sarda,Sarda,,62B02,4,,
+NDMA431,,B,,,30.264,80.7129,Pithoragarh,2.27,4525,M(e): End-moraine Dammed Lake,Ganga,Sarda,Sarda,,62B11,,,
+NDMA083,,C,Category-IV,0253N0500173,30.976,79.459,Chamoli,17.02,5537,M(e): End-moraine Dammed Lake,Ganga,Upper Ganga,Alaknanda,,53N05,4,Very High Risk,55
+NDMA084,,C,Category-IV,0253N0500169,30.98,79.487,Chamoli,5.6,5656,M(o): Other Moraine Dammed Lake,Ganga,Upper Ganga,Alaknanda,,53N05,4,,
+NDMA085,,C,Category-III,0253J1300055,30.912,78.958,Uttarkashi,6.0,4707,M(l): Lateral Moraine Dammed Lake,Ganga,Upper Ganga,Bhagirathi,,53J13,3,,
+NDMA086,Nag Kund,C,Category-IV,0253N1600329,30.1835,79.8755,Bageshwar,4.67,4462,E(c): Cirque Erosion Lake,Ganga,Upper Ganga,Alaknanda,,53N16,4,,
